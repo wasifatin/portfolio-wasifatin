@@ -32,6 +32,7 @@ export interface AcademicItem {
   institution: string;
   meta: string;
   logo?: string;
+  current?: boolean;
 }
 
 export interface JourneyItem {
@@ -342,10 +343,11 @@ export const SITE_CONTENT = {
   academic: {
     items: [
       {
-        level: '2016-2022',
-        institution: 'Chittagong Collegiate School',
-        meta: 'SSC · GPA 5.00',
-        logo: '/media/logo-ccs.png',
+        level: 'B.Sc.',
+        institution: 'Daffodil International University',
+        meta: 'Computer Science & Engineering · 2nd year, 2nd semester · Expected graduation April 2029',
+        logo: '/media/logo-diu.png',
+        current: true,
       },
       {
         level: '2022-2024',
@@ -354,10 +356,10 @@ export const SITE_CONTENT = {
         logo: '/media/logo-ccpc.png',
       },
       {
-        level: 'B.Sc.',
-        institution: 'Daffodil International University',
-        meta: 'Computer Science & Engineering · 2nd year, 2nd semester · Expected graduation April 2029',
-        logo: '/media/logo-diu.png',
+        level: '2016-2022',
+        institution: 'Chittagong Collegiate School',
+        meta: 'SSC · GPA 5.00',
+        logo: '/media/logo-ccs.png',
       },
     ] satisfies AcademicItem[],
   },

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { SITE_CONTENT } from '../content';
+import { SITE_CONTENT, type AcademicItem } from '../content';
 import { useMaskedLineReveal, useReveal } from '../hooks/useReveal';
 
 export const Academic: React.FC = () => {
@@ -10,7 +10,7 @@ export const Academic: React.FC = () => {
   useMaskedLineReveal(headerRef, '[data-mask-line]');
   useReveal(gridRef, { selector: '[data-academic-card]', y: 32, stagger: 0.12 });
 
-  const items = SITE_CONTENT.academic.items.filter(
+  const items: readonly AcademicItem[] = SITE_CONTENT.academic.items.filter(
     (item) =>
       item.level.trim() !== '' ||
       item.institution.trim() !== '' ||
@@ -51,9 +51,21 @@ export const Academic: React.FC = () => {
               data-academic-card
               className="rounded-3xl border border-cream/10 bg-cream/5 backdrop-blur-md p-6 sm:p-8 transition-colors duration-500 ease-primary hover:border-caramel/40 shadow-espresso-lg flex flex-col"
             >
-              <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-accent-soft mb-5">
-                Education
-              </p>
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-accent-soft">
+                  Education
+                </p>
+
+                {item.current && (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-caramel/40 bg-caramel/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-accent-soft">
+                    <span className="relative flex h-2 w-2" aria-hidden="true">
+                      <span className="animate-halo absolute inline-flex h-full w-full rounded-full bg-caramel/75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-caramel" />
+                    </span>
+                    <span>Currently studying</span>
+                  </span>
+                )}
+              </div>
 
               <div className="flex-1 rounded-2xl border border-caramel/35 bg-caramel/10 p-4 sm:p-5 flex flex-col justify-between gap-4">
                 <div className="flex items-start justify-between gap-4">
