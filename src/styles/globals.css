@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #fff8f0;
+  --caramel: #c08552;
+  --accent: #c08552;
+  --accent-hover: #d0a27a;
+  --accent-soft: #d0a27a;
+  --brown: #8c5a3c;
+  --espresso: #4b2e2b;
+  --espresso-deep: #3c2522;
+  --espresso-darker: #2e1d1b;
+  --hero-glow: #6c4434;
+  --ease-primary: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-shelf: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--espresso);
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--espresso);
+  color: var(--cream);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial vertical text gradient: cream 0-30%, caramel ~65%, brown 100% */
+.text-gradient-editorial {
+  background-image: linear-gradient(
+    to bottom,
+    #fff8f0 0%,
+    #fff8f0 28%,
+    #c08552 65%,
+    #8c5a3c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee keyframes */
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-scroll-left var(--marquee-duration, 54s) linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-scroll-right var(--marquee-duration, 46s) linear infinite;
+}
+
+.marquee-paused .animate-marquee-left,
+.marquee-paused .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Pulsing emerald halo on availability indicator */
+@keyframes halo {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.animate-halo {
+  animation: halo 2.4s var(--ease-primary) infinite;
+}
+
+/* Slow espresso gradient fallback for Contact background when video is absent */
+@keyframes contact-espresso-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.contact-fallback-bg {
+  background: linear-gradient(125deg, #2e1d1b 0%, #4b2e2b 35%, #6c4434 65%, #3c2522 100%);
+  background-size: 220% 220%;
+  animation: contact-espresso-shift 18s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for Journey horizontal shelf */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faint 34px architectural grid used on Journey cards */
+.journey-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 248, 240, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 248, 240, 0.1) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.journey-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(46, 29, 27, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(46, 29, 27, 0.18) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+/* Service accordion hairline rule animation driven by --rule-scale */
+.service-rule {
+  transform: scaleX(var(--rule-scale, 1));
+  transform-origin: left center;
+}
+
+/* Reduced motion support everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-halo,
+  .contact-fallback-bg {
+    animation: none !important;
+  }
+}
